@@ -22,6 +22,14 @@ variable "igw_tags" {
     }
 }
 
+#############################################################################
+# Over all VPC CIDR range is 10.0.0.0/16 and We devided our VPC into 3 subnets
+#1. Public = "10.0.1.0/24","10.0.2.0/24".  - for 1a and 1b availability zones
+#2. private = "10.0.11.0/24","10.0.12.0/24" - for 1a and 1b availability zones
+#3. database = "10.0.21.0/24","10.0.22.0/24" - for 1a and 1b availability zones
+#############################################################################
+
+
 variable "subnet_cidr_public" {
     description = "CIDR block for the public subnet"
     type        = list(string)
